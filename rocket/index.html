@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<style>
+    #rocket{
+        width: 350px;
+        position:relative;
+    }
+    .scene{
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    background: linear-gradient(to top, #1b1b1b, #000000);
+    transition: background 4s ease;
+}
+    #smoke{
+        width: 450px;
+        height: 150px;
+        position: absolute;
+        margin-bottom:-40px;
+        display: none;
+        animation: spread 2s ease-out forwards;
+    }
+    @keyframes spread{
+        0%{
+            /* transform: scale(0.5); */
+            opacity: 0;
+        }
+        2%{
+            transform: scale(0.5);
+            opacity: 1;
+        }
+        100%{
+            transform: scale(1);
+            width: 700px;
+            opacity: 0;
+        }
+    }
+    #fire{
+        width: 100px;
+        position: absolute;
+        margin-bottom: -10px;
+        display: none;
+        animation: spark 2s infinite alternate;
+    }
+    @keyframes spark{
+        from{
+            transform: scale(0.9);
+            opacity: 05;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    #fire2{
+        width: 100px;
+         position: relative;
+         margin-top:-25px;
+        display: none;
+        animation: spark 2s infinite alternate;
+    }
+    @keyframes spark{
+        from{
+            transform: scale(0.9);
+            opacity: 05;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+     #rocket1{
+        width: 350px;
+        position:relative;
+        display: none;
+    }
+    .scene{
+        position: relative;
+        width: 100%;
+        height: 60vh;
+    }
+    .up{
+        position: relative;
+        bottom: 100px;
+        display: none;
+        transition: transform 8s linear;
+    }
+    #fire1{
+        width: 100px;
+        position: absolute;
+        margin-bottom: -400px;
+        display: none;
+        animation: spark 2s infinite alternate;
+    }
+    @keyframes spark{
+        from{
+            transform: scale(0.9);
+            opacity: 05;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    .container{
+        color: white;
+    }
+    .stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+.star{
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    display:none;
+    animation: twinkle 1s infinite alternate;
+}
+.s1{top:10%; left:20%;}
+.s2{top:25%; left:70%;}
+.s3{top:40%; left:50%;}
+.s4{top:15%; left:85%;}
+.s5{top:60%; left:30%;}
+.s6{top:75%; left:80%;}
+
+@keyframes twinkle{
+    from{
+        opacity:0.2;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+.bg{
+    height: 80vh;
+}
+</style>
+<body>
+    <section class="bg-dark mb-5">
+    <div class="container text-center mb-5">
+        <h1 class="h1">Rocket Launch Countdown</h1>
+        <div id="count" class="mb-3 mt-3 "></div>
+        <div class="scene d-flex flex-column justify-content-end align-items-center vh-100 bg-dark text-white mb-5">
+            <img src="rrocket.png" alt="" id="rocket" class="mb-5">
+            <img src="smoke.png" alt="" id="smoke">
+            <img src="fire.png" alt="" id="fire">
+            <div class="d-flex flex-column justify-content-center align-items-center up">
+            <img src="rrocket.png" alt="" id="rocket1">
+            <img src="fire.png" alt="" id="fire1">
+        </div>
+        <div class="stars">
+            <div class="star s1"></div>
+            <div class="star s2"></div>
+            <div class="star s3"></div>
+            <div class="star s4"></div>
+            <div class="star s5"></div>
+            <div class="star s6"></div>
+        </div>
+        <button class="mb-5">
+            Launch
+        </button>
+            
+            
+        </div>
+        
+    </div>
+    </section>
+</body>
+<script>
+    $(document).ready(function(){
+        $("button").click(function(){
+            $("button").hide();
+            $("#count").html("<h1>3</h1>");
+            setTimeout(function(){
+                $("#count").html("<h1>2</h1>");
+            },1000);
+            setTimeout(function(){
+                $("#count").html("<h1>1</h1>");
+            },2000);
+            setTimeout(function(){
+                $("#count").text("");
+                $(".h1").text("");
+            },3000);
+            setTimeout(function(){
+                $("#smoke").show();
+                $("#smoke").animate({},2000);
+            },3500)
+           
+            setTimeout(function(){
+                $("#rocket").animate({bottom:"5vh"},2000);
+            },3600);
+            setTimeout(function(){
+                $("#fire").show();
+                 $("#fire").animate({},2000);
+            },4700);
+            setTimeout(function(){
+                $("#fire").hide();
+                $("#rocket").hide();
+                $("#fire1").show();
+                $("#rocket1").show();
+                $(".up").show();
+                $(".up").animate({bottom:"55vh"},5000);
+                $(".scene").css({
+                    "background":"linear-gradient(to top,#000000,#050816)"
+                },8000);
+                $(".star").fadeIn(6000);
+                },8500);
+                setTimeout(function(){
+                    $(".scene").css({"background":"linear-gradient(to top, #000000, #0b0f2f)"
+                    });
+                    $(".star").fadeIn(7000);
+                    },8800);
+        });
+                        
+        });
+    </script>
+</html>
